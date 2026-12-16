@@ -38,6 +38,25 @@ https://github.com/ibm-verify/verify-dc-wallet-sdk-ios.git
 
 ---
 
+## Running Tests
+
+Run the test suite with SwiftPM from the repository root:
+
+```bash
+swift build
+swift test
+```
+
+This is what the IBM CI workflow (`.github/workflows/swift.yml`) runs, and it needs only a Swift
+6.3.3+ toolchain. You can also run the `EudiWalletKit` scheme from Xcode.
+
+The `Gemfile` and `fastlane/` directory are inherited from upstream, where `bundle exec fastlane
+tests` is the CI step. They are not used by this fork's CI. If you do use them, you need Ruby 3.2+
+(Bundler 4.1.0 does not run on the macOS system Ruby), and the lane runs the tests on an iPhone Air
+simulator.
+
+---
+
 ## Compatibility
 
 This SDK is the wallet-side (holder) counterpart to IBM's server-side Digital Credentials
@@ -176,6 +195,9 @@ switch to `PresentationSession.readerAuthenticationStatus`.
 6. Update the **Upstream Version Mapping** table above
 7. Open a PR into `main`, merge, tag, and create a GitHub Release
 8. Update the consuming app to the new version
+
+`changelog.md` mirrors upstream only; do not add IBM entries to it. Record IBM changes,
+breaking changes, and migration notes in the GitHub Release for the tag.
 
 ---
 
